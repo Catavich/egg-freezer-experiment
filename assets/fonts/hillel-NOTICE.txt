@@ -1,0 +1,8 @@
+Hillel CLM Medium
+Copyright © 2009 Maxim Iorsh.
+Licensed under the GNU General Public License, version 2 (hillel-GPL.txt).
+
+The WOFF and TTF are unmodified webfont files.
+Hillel.sfd is the FontForge source from the Culmus Project distribution.
+https://culmus.sourceforge.io/fancy/
+https://culmus.sourceforge.io/fancy/hillel.zip
