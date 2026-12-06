@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fa">
+  <meta name="description" content="בשישי נכניס ביצה למקפיא. אחרי 24 שעות נבדוק אם היא נסדקה.">
+  <title>האם הביצה תסדק?</title>
+  <link rel="preload" href="./assets/fonts/hillelclm-medium-webfont.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./site-config.js" defer></script>
+  <script src="./items-config.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <h1 id="page-title">האם הביצה תסדק?</h1>
+
+      <div class="countdown">
+        <p class="countdown-label" id="countdown-label">הביצה נכנסת למקפיא בעוד</p>
+        <div class="clock" role="timer" aria-labelledby="countdown-label" id="clock">
+          <div class="clock-cell"><span id="seconds" class="clock-value" dir="ltr">–</span><span>שניות</span></div>
+          <div class="clock-cell"><span id="minutes" class="clock-value" dir="ltr">–</span><span>דקות</span></div>
+          <div class="clock-cell"><span id="hours" class="clock-value" dir="ltr">–</span><span>שעות</span></div>
+          <div class="clock-cell"><span id="days" class="clock-value" dir="ltr">–</span><span>ימים</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="teams" id="teams" aria-label="חלוקת המשתתפים">
+      <div class="team-numbers" id="team-numbers">
+        <div class="team team-crack">
+          <span class="team-dot" aria-hidden="true"></span>
+          <span class="team-name">נסדקת</span>
+          <strong class="percentage" id="crack-percent" dir="ltr">–</strong>
+        </div>
+        <div class="team team-whole">
+          <span class="team-dot" aria-hidden="true"></span>
+          <span class="team-name">נשארת שלמה</span>
+          <strong class="percentage" id="whole-percent" dir="ltr">–</strong>
+        </div>
+      </div>
+      <div class="split-bar" id="split-bar" aria-hidden="true"><span id="crack-bar"></span></div>
+      <p class="empty-teams" id="empty-teams" hidden>עדיין אין משתתפים.</p>
+      <p class="data-note" id="data-note" hidden>נתוני הדגמה</p>
+    </section>
+
+    <section class="details" id="details" aria-label="על הניסוי">
+      <p>בשישי נכניס את הביצה למקפיא. אחרי 24 שעות נבדוק אם היא נסדקה ונפרסם את התוצאה.</p>
+      <p>המנצחים מקבלים את החפץ שלהם בחזרה. את חפצי המפסידים מחלקים לפי השווי, ראשון לראשון, שני לשני וכן הלאה.</p>
+    </section>
+
+    <section class="floating-items" aria-label="חפצים צפים">
+      <div class="float-layer" id="float-layer"></div>
+      <button class="motion-toggle" id="motion-toggle" type="button" hidden>
+        <span class="motion-icon" aria-hidden="true"></span><span id="motion-label">השהיית תנועה</span>
+      </button>
+    </section>
+
+    <section class="links" id="links" aria-label="קישורי ווטסאפ">
+      <div class="link-grid">
+        <a class="link-item" id="join-link" aria-disabled="true">
+          <span class="link-title">ווטסאפ להצטרפות</span>
+          <span class="link-status">קישור יתווסף</span>
+        </a>
+        <a class="link-item" id="updates-link" aria-disabled="true">
+          <span class="link-title">קבוצת עדכונים</span>
+          <span class="link-status">קישור יתווסף</span>
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
