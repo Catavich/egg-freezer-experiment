@@ -108,8 +108,6 @@ function enableWhatsAppLink(id, value) {
 
 function renderFloatingItems() {
   const layer = byId("float-layer");
-  const toggle = byId("motion-toggle");
-  const label = byId("motion-label");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const layouts = [
     { x: .89, y: .12, vx: 24, vy: -14, angle: -.14, spin: .25 },
@@ -117,7 +115,11 @@ function renderFloatingItems() {
     { x: .47, y: .135, vx: 20, vy: 15, angle: -.12, spin: .33 },
     { x: .29, y: .36, vx: -19, vy: -19, angle: .17, spin: -.32 },
     { x: .12, y: .135, vx: -21, vy: 13, angle: -.2, spin: .23 },
-    { x: .81, y: .335, vx: 21, vy: -16, angle: .12, spin: -.26 },
+    { x: .78, y: .56, vx: 21, vy: -16, angle: .12, spin: -.26 },
+    { x: .5, y: .72, vx: -17, vy: 20, angle: -.09, spin: .28 },
+    { x: .21, y: .63, vx: 15, vy: 18, angle: .14, spin: -.22 },
+    { x: .8, y: .81, vx: -20, vy: 12, angle: -.11, spin: .31 },
+    { x: .37, y: .51, vx: 18, vy: -19, angle: .16, spin: -.27 },
   ];
   const images = (window.floatingItems ?? []).filter((item) => typeof item?.src === "string" && item.src.trim());
   const slots = images.length ? images.slice(0, layouts.length) : Array(3).fill(null);
@@ -154,6 +156,7 @@ function renderFloatingItems() {
     layer.append(slot);
     return floater;
   });
+  const longestItemCm = Math.max(...floaters.map((item) => item.sizeCm));
 
   function resizeArena() {
     const nextWidth = layer.clientWidth;
@@ -161,13 +164,13 @@ function renderFloatingItems() {
     if (!nextWidth || !nextHeight) return;
 
     // Use a shared display scale to preserve the estimated size ratios.
-    const pixelsPerCm = (96 / 2.54) * Math.min(.61, nextWidth / 1280);
     const sizeLimit = Math.min(nextWidth * .42, nextHeight * .55);
+    const pixelsPerCm = Math.min((96 / 2.54) * Math.min(.61, nextWidth / 1280), sizeLimit / longestItemCm);
     for (const item of floaters) {
       item.x *= width ? nextWidth / width : nextWidth;
       item.y *= height ? nextHeight / height : nextHeight;
       const ratio = item.image?.naturalWidth / item.image?.naturalHeight || 1;
-      const length = Math.min(item.sizeCm * pixelsPerCm, sizeLimit);
+      const length = item.sizeCm * pixelsPerCm;
       item.width = length * Math.min(1, ratio);
       item.height = length * Math.min(1, 1 / ratio);
       item.slot.style.width = `${item.width}px`;
@@ -220,15 +223,11 @@ function renderFloatingItems() {
     } else if (!paused && frame === null) {
       frame = window.requestAnimationFrame(animate);
     }
-    toggle.dataset.paused = String(paused);
-    label.textContent = paused ? copy.playMotion : copy.pauseMotion;
   }
 
   resizeArena();
   new ResizeObserver(resizeArena).observe(layer);
   setPaused(reduceMotion.matches);
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => setPaused(frame !== null));
   reduceMotion.addEventListener("change", (event) => setPaused(event.matches));
 }
 
