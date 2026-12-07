@@ -14,6 +14,5 @@ window.floatingItems = [
   { src: "./assets/phone-holder.webp", label: "phoneHolder", sizeCm: 8, depth: 6 },
   { src: "./assets/moomin.webp", label: "moomin", sizeCm: 14, depth: 7 },
   { src: "./assets/earbuds.webp", label: "earbuds", sizeCm: 8, depth: 4 },
-  { src: "./assets/torn-paper.webp", label: "tornPaper", sizeCm: 19, depth: 1 },
   { src: "./assets/wipe.webp", label: "wipe", sizeCm: 11, depth: 4 },
 ];
