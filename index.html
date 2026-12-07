@@ -4,69 +4,73 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f8fa">
-  <meta name="description" content="בשישי נכניס ביצה למקפיא. אחרי 24 שעות נבדוק אם היא נסדקה.">
-  <title>האם הביצה תסדק?</title>
+  <meta name="description" content="&#x5d1;&#x5e9;&#x5d9;&#x5e9;&#x5d9; &#x5e0;&#x5db;&#x5e0;&#x5d9;&#x5e1; &#x5d1;&#x5d9;&#x5e6;&#x5d4; &#x5dc;&#x5de;&#x5e7;&#x5e4;&#x5d9;&#x5d0;. &#x5d0;&#x5d7;&#x5e8;&#x5d9; 24 &#x5e9;&#x5e2;&#x5d5;&#x5ea; &#x5e0;&#x5d1;&#x5d3;&#x5d5;&#x5e7; &#x5d0;&#x5dd; &#x5d4;&#x5d9;&#x5d0; &#x5e0;&#x5e1;&#x5d3;&#x5e7;&#x5d4;.">
+  <title>&#x5d4;&#x5d0;&#x5dd; &#x5d4;&#x5d1;&#x5d9;&#x5e6;&#x5d4; &#x5ea;&#x5e1;&#x5d3;&#x5e7;?</title>
   <link rel="preload" href="./assets/fonts/hillelclm-medium-webfont.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script src="./site-config.js" defer></script>
   <script src="./items-config.js" defer></script>
+  <script src="./copy.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
   <main class="shell" id="main">
     <section class="hero" aria-labelledby="page-title">
-      <h1 id="page-title">האם הביצה תסדק?</h1>
+      <h1 id="page-title" data-copy="pageTitle"></h1>
 
       <div class="countdown">
-        <p class="countdown-label" id="countdown-label">הביצה נכנסת למקפיא בעוד</p>
+        <p class="countdown-label" id="countdown-label"></p>
         <div class="clock" role="timer" aria-labelledby="countdown-label" id="clock">
-          <div class="clock-cell"><span id="seconds" class="clock-value" dir="ltr">–</span><span>שניות</span></div>
-          <div class="clock-cell"><span id="minutes" class="clock-value" dir="ltr">–</span><span>דקות</span></div>
-          <div class="clock-cell"><span id="hours" class="clock-value" dir="ltr">–</span><span>שעות</span></div>
-          <div class="clock-cell"><span id="days" class="clock-value" dir="ltr">–</span><span>ימים</span></div>
+          <div class="clock-cell"><span id="seconds" class="clock-value" dir="ltr">&ndash;</span><span data-copy="seconds"></span></div>
+          <div class="clock-cell"><span id="minutes" class="clock-value" dir="ltr">&ndash;</span><span data-copy="minutes"></span></div>
+          <div class="clock-cell"><span id="hours" class="clock-value" dir="ltr">&ndash;</span><span data-copy="hours"></span></div>
+          <div class="clock-cell"><span id="days" class="clock-value" dir="ltr">&ndash;</span><span data-copy="days"></span></div>
         </div>
       </div>
     </section>
 
-    <section class="teams" id="teams" aria-label="חלוקת המשתתפים">
+    <section class="teams" id="teams" data-copy-label="participantSplit">
       <div class="team-numbers" id="team-numbers">
         <div class="team team-crack">
           <span class="team-dot" aria-hidden="true"></span>
-          <span class="team-name">נסדקת</span>
-          <strong class="percentage" id="crack-percent" dir="ltr">–</strong>
+          <span class="team-name" data-copy="crackTeam"></span>
+          <strong class="percentage" id="crack-percent" dir="ltr">&ndash;</strong>
         </div>
         <div class="team team-whole">
           <span class="team-dot" aria-hidden="true"></span>
-          <span class="team-name">נשארת שלמה</span>
-          <strong class="percentage" id="whole-percent" dir="ltr">–</strong>
+          <span class="team-name" data-copy="wholeTeam"></span>
+          <strong class="percentage" id="whole-percent" dir="ltr">&ndash;</strong>
         </div>
       </div>
       <div class="split-bar" id="split-bar" aria-hidden="true"><span id="crack-bar"></span></div>
-      <p class="empty-teams" id="empty-teams" hidden>עדיין אין משתתפים.</p>
-      <p class="data-note" id="data-note" hidden>נתוני הדגמה</p>
+      <p class="empty-teams" id="empty-teams" data-copy="noParticipants" hidden></p>
+      <p class="data-note" id="data-note" data-copy="sampleData" hidden></p>
     </section>
 
-    <section class="details" id="details" aria-label="על הניסוי">
-      <p>בשישי נכניס את הביצה למקפיא. אחרי 24 שעות נבדוק אם היא נסדקה ונפרסם את התוצאה.</p>
-      <p>המנצחים מקבלים את החפץ שלהם בחזרה. את חפצי המפסידים מחלקים לפי השווי, ראשון לראשון, שני לשני וכן הלאה.</p>
+    <section class="details" id="details" data-copy-label="detailsLabel">
+      <p data-copy="experimentDetails"></p>
+      <p data-copy="prizeDetails"></p>
     </section>
 
-    <section class="floating-items" aria-label="חפצים צפים">
-      <div class="float-layer" id="float-layer"></div>
+    <section class="floating-items" data-copy-label="floatingArea">
+      <div class="float-arena">
+        <div class="float-layer" id="float-layer"></div>
+        <p class="float-caption" data-copy="floatingCaption"></p>
+      </div>
       <button class="motion-toggle" id="motion-toggle" type="button" hidden>
-        <span class="motion-icon" aria-hidden="true"></span><span id="motion-label">השהיית תנועה</span>
+        <span class="motion-icon" aria-hidden="true"></span><span id="motion-label"></span>
       </button>
     </section>
 
-    <section class="links" id="links" aria-label="קישורי ווטסאפ">
+    <section class="links" id="links" data-copy-label="linksLabel">
       <div class="link-grid">
         <a class="link-item" id="join-link" aria-disabled="true">
-          <span class="link-title">ווטסאפ להצטרפות</span>
-          <span class="link-status">קישור יתווסף</span>
+          <span class="link-title" data-copy="joinLink"></span>
+          <span class="link-status" data-copy="linkPending"></span>
         </a>
         <a class="link-item" id="updates-link" aria-disabled="true">
-          <span class="link-title">קבוצת עדכונים</span>
-          <span class="link-status">קישור יתווסף</span>
+          <span class="link-title" data-copy="updatesLink"></span>
+          <span class="link-status" data-copy="linkPending"></span>
         </a>
       </div>
     </section>

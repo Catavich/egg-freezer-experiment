@@ -7,6 +7,6 @@ window.experimentSettings = {
   },
   links: {
     join: "",
-    updates: "",
+    updates: "https://chat.whatsapp.com/FatnBzc5sWv5WHfrbhvPUi",
   },
 };

@@ -81,12 +81,18 @@ main { display: grid; gap: 26px; padding-block: 26px 44px; }
   letter-spacing: -.055em;
 }
 .floating-items { min-inline-size: 0; }
+.float-arena { border-block: 1px solid var(--rule); }
 .float-layer {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   block-size: calc(2 * clamp(370px, 52vw, 570px));
-  border-block: 1px solid var(--rule);
+}
+.float-caption {
+  padding: 4px 10px 7px;
+  color: var(--muted);
+  font-size: .875rem;
+  text-align: left;
 }
 .float-slot {
   position: absolute;

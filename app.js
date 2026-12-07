@@ -1,10 +1,20 @@
 "use strict";
 
 const settings = window.experimentSettings;
+const copy = window.experimentCopy;
 const byId = (id) => document.getElementById(id);
 const numberFormat = new Intl.NumberFormat("he-IL");
 const paddedNumber = new Intl.NumberFormat("he-IL", { minimumIntegerDigits: 2 });
 const percentFormat = new Intl.NumberFormat("he-IL", { style: "percent" });
+
+function renderCopy() {
+  document.querySelectorAll("[data-copy]").forEach((element) => {
+    element.textContent = copy[element.dataset.copy];
+  });
+  document.querySelectorAll("[data-copy-label]").forEach((element) => {
+    element.setAttribute("aria-label", copy[element.dataset.copyLabel]);
+  });
+}
 
 function startCountdown() {
   const start = new Date(settings.startAt);
@@ -15,7 +25,7 @@ function startCountdown() {
 
   if (!Number.isFinite(end)) {
     clock.hidden = true;
-    label.textContent = "מועד הניסוי יפורסם בהמשך";
+    label.textContent = copy.countdown.unknown;
     return;
   }
 
@@ -31,11 +41,7 @@ function startCountdown() {
     const nextPhase = now < start ? "before" : now < end ? "during" : "after";
     if (nextPhase !== phase) {
       phase = nextPhase;
-      label.textContent = {
-        before: "הביצה נכנסת למקפיא בעוד",
-        during: "פותחים את המקפיא בעוד",
-        after: "24 השעות הסתיימו",
-      }[phase];
+      label.textContent = copy.countdown[phase];
       clock.hidden = phase === "after";
     }
     if (phase === "after") return;
@@ -123,19 +129,19 @@ function renderFloatingItems() {
   const floaters = slots.map((item, index) => {
     const slot = document.createElement("div");
     slot.className = "float-slot";
-    const size = item?.size;
+    const sizeCm = item?.sizeCm;
     const depth = item?.depth;
     const floater = {
       ...layouts[index],
       slot,
-      size: Number.isFinite(size) && size > 0 ? size : item ? 230 : 115,
+      sizeCm: Number.isFinite(sizeCm) && sizeCm > 0 ? sizeCm : item ? 10 : 5,
     };
     slot.style.zIndex = Number.isSafeInteger(depth) ? String(depth) : "0";
 
     if (item) {
       const image = document.createElement("img");
       floater.image = image;
-      image.alt = item.alt ?? "";
+      image.alt = copy.itemLabels[item.label] ?? "";
       image.decoding = "async";
       image.loading = "lazy";
       image.addEventListener("load", resizeArena, { once: true });
@@ -154,13 +160,14 @@ function renderFloatingItems() {
     const nextHeight = layer.clientHeight;
     if (!nextWidth || !nextHeight) return;
 
-    const scale = Math.min(1, nextWidth / 780);
+    // Use a shared display scale to preserve the estimated size ratios.
+    const pixelsPerCm = (96 / 2.54) * Math.min(.61, nextWidth / 1280);
     const sizeLimit = Math.min(nextWidth * .42, nextHeight * .55);
     for (const item of floaters) {
       item.x *= width ? nextWidth / width : nextWidth;
       item.y *= height ? nextHeight / height : nextHeight;
       const ratio = item.image?.naturalWidth / item.image?.naturalHeight || 1;
-      const length = Math.min(item.size * scale, sizeLimit);
+      const length = Math.min(item.sizeCm * pixelsPerCm, sizeLimit);
       item.width = length * Math.min(1, ratio);
       item.height = length * Math.min(1, 1 / ratio);
       item.slot.style.width = `${item.width}px`;
@@ -214,7 +221,7 @@ function renderFloatingItems() {
       frame = window.requestAnimationFrame(animate);
     }
     toggle.dataset.paused = String(paused);
-    label.textContent = paused ? "הפעלת תנועה" : "השהיית תנועה";
+    label.textContent = paused ? copy.playMotion : copy.pauseMotion;
   }
 
   resizeArena();
@@ -225,6 +232,7 @@ function renderFloatingItems() {
   reduceMotion.addEventListener("change", (event) => setPaused(event.matches));
 }
 
+renderCopy();
 startCountdown();
 renderTeams();
 enableWhatsAppLink("join-link", settings.links.join);
