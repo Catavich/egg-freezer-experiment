@@ -215,3 +215,8 @@ main { display: grid; gap: 26px; padding-block: 26px 44px; }
   .team-whole { justify-self: end; }
 }
 
+
+.team-counts { text-align: center; margin-block: .75rem 0; }
+@media (max-width: 780px) {
+  .float-layer { block-size: calc(4 * clamp(370px, 52vw, 570px)); }
+}

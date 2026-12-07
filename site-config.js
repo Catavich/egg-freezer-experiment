@@ -2,7 +2,7 @@ window.experimentSettings = {
   startAt: "2026-12-11T18:00:00+02:00",
   participants: {
     crack: 7,
-    whole: 9,
+    whole: 10,
     sample: false,
   },
   links: {

@@ -82,6 +82,10 @@ function renderTeams() {
     return;
   }
 
+  byId("crack-count").textContent = numberFormat.format(crack);
+  byId("whole-count").textContent = numberFormat.format(whole);
+  byId("team-counts").hidden = false;
+
   const crackPercent = Math.round(100 * crack / total);
   byId("crack-percent").textContent = percentFormat.format(crackPercent / 100);
   byId("whole-percent").textContent = percentFormat.format((100 - crackPercent) / 100);
@@ -121,6 +125,10 @@ function renderFloatingItems() {
     { x: .21, y: .63, vx: 15, vy: 18, angle: .14, spin: -.22 },
     { x: .8, y: .81, vx: -20, vy: 12, angle: -.11, spin: .31 },
     { x: .37, y: .51, vx: 18, vy: -19, angle: .16, spin: -.27 },
+    { x: .18, y: .88, vx: 17, vy: -15, angle: .1, spin: .22 },
+    { x: .65, y: .92, vx: -16, vy: -14, angle: -.12, spin: -.2 },
+    { x: .36, y: .78, vx: 14, vy: 18, angle: .15, spin: .25 },
+    { x: .66, y: .17, vx: -19, vy: 16, angle: -.11, spin: -.18 },
   ];
   const images = (window.floatingItems ?? []).filter((item) => typeof item?.src === "string" && item.src.trim());
   const slots = images.length ? images.slice(0, layouts.length) : Array(3).fill(null);
@@ -165,8 +173,9 @@ function renderFloatingItems() {
     if (!nextWidth || !nextHeight) return;
 
     // Use a shared display scale to preserve the estimated size ratios.
-    const sizeLimit = Math.min(nextWidth * .42, nextHeight * .55);
-    const pixelsPerCm = Math.min((96 / 2.54) * Math.min(.61, nextWidth / 1280), sizeLimit / longestItemCm);
+    const mobile = window.matchMedia("(max-width: 780px)").matches;
+    const sizeLimit = Math.min(nextWidth * (mobile ? .72 : .42), nextHeight * .55);
+    const pixelsPerCm = Math.min((96 / 2.54) * Math.min(.61, nextWidth / (mobile ? 780 : 1280)), sizeLimit / longestItemCm);
     for (const item of floaters) {
       item.x *= width ? nextWidth / width : nextWidth;
       item.y *= height ? nextHeight / height : nextHeight;
