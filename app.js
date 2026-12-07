@@ -88,7 +88,7 @@ function renderTeams() {
   byId("crack-bar").style.inlineSize = `${100 * crack / total}%`;
 }
 
-function enableWhatsAppLink(id, value) {
+function enableWhatsAppLink(id, value, message) {
   if (!value) return;
 
   let url;
@@ -99,6 +99,7 @@ function enableWhatsAppLink(id, value) {
   }
   const whatsappHosts = ["wa.me", "api.whatsapp.com", "chat.whatsapp.com", "www.whatsapp.com", "whatsapp.com"];
   if (url.protocol !== "https:" || !whatsappHosts.includes(url.hostname)) return;
+  if (message) url.searchParams.set("text", message);
 
   const link = byId(id);
   link.href = url.href;
@@ -234,6 +235,6 @@ function renderFloatingItems() {
 renderCopy();
 startCountdown();
 renderTeams();
-enableWhatsAppLink("join-link", settings.links.join);
+enableWhatsAppLink("join-link", settings.links.join, copy.joinMessage);
 enableWhatsAppLink("updates-link", settings.links.updates);
 renderFloatingItems();
