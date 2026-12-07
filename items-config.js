@@ -10,5 +10,5 @@ window.floatingItems = [
   { src: "./assets/shekel.png", label: "shekel", sizeCm: 1.8, depth: 7 },
   { src: "./assets/coffee-card.png?v=48f6cebcf7", label: "coffeeCard", sizeCm: 9, depth: 2 },
   { src: "./assets/plaster.png", label: "plaster", sizeCm: 8, depth: 3 },
-  { src: "./assets/asia-coin.png", label: "singaporeDollar", sizeCm: 2.4, depth: 5 },
+  { src: "./assets/asia-coin.png?v=6ec698977f", label: "singaporeDollar", sizeCm: 2.4, depth: 5 },
 ];
