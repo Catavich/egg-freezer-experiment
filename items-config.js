@@ -16,4 +16,7 @@ window.floatingItems = [
   { src: "./assets/earbuds.webp", label: "earbuds", sizeCm: 8, depth: 4 },
   { src: "./assets/wipe.webp", label: "wipe", sizeCm: 11, depth: 4 },
   { src: "./assets/coarse-salt.webp", label: "coarseSalt", sizeCm: 15, depth: 4 },
+  { src: "./assets/pink-flower.webp", label: "pinkFlower", sizeCm: 12, depth: 5 },
+  { src: "./assets/two-franc.webp", label: "twoFranc", sizeCm: 2.7, depth: 5 },
+  { src: "./assets/chocolate-coins.webp", label: "chocolateCoins", sizeCm: 7, depth: 5 },
 ];
