@@ -129,6 +129,7 @@ function renderFloatingItems() {
     { x: .65, y: .92, vx: -16, vy: -14, angle: -.12, spin: -.2 },
     { x: .36, y: .78, vx: 14, vy: 18, angle: .15, spin: .25 },
     { x: .66, y: .17, vx: -19, vy: 16, angle: -.11, spin: -.18 },
+    { x: .53, y: .43, vx: 17, vy: -15, angle: .08, spin: -.24 },
   ];
   const images = (window.floatingItems ?? []).filter((item) => typeof item?.src === "string" && item.src.trim());
   const slots = images.length ? images.slice(0, layouts.length) : Array(3).fill(null);
