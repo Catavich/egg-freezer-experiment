@@ -173,7 +173,8 @@ function renderFloatingItems() {
     layer.append(slot);
     return floater;
   });
-  const longestItemCm = Math.max(...floaters.map((item) => item.sizeCm));
+  // Keep the same display scale for sets whose largest item is under 24 cm.
+  const scaleReferenceCm = Math.max(24, ...floaters.map((item) => item.sizeCm));
 
   function resizeArena() {
     const nextWidth = layer.clientWidth;
@@ -183,7 +184,7 @@ function renderFloatingItems() {
     // Use a shared display scale to preserve the estimated size ratios.
     const mobile = window.matchMedia("(max-width: 780px)").matches;
     const sizeLimit = Math.min(nextWidth * (mobile ? .72 : .42), nextHeight * .55);
-    const pixelsPerCm = Math.min((96 / 2.54) * Math.min(.61, nextWidth / (mobile ? 780 : 1280)), sizeLimit / longestItemCm);
+    const pixelsPerCm = Math.min((96 / 2.54) * Math.min(.61, nextWidth / (mobile ? 780 : 1280)), sizeLimit / scaleReferenceCm);
     for (const item of floaters) {
       item.x *= width ? nextWidth / width : nextWidth;
       item.y *= height ? nextHeight / height : nextHeight;
