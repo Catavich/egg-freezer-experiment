@@ -22,5 +22,5 @@ window.floatingItems = [
   { src: "./assets/folic-acid.webp", label: "folicAcid", sizeCm: 8, depth: 4 },
   { src: "./assets/markers.webp", label: "dryEraseMarkers", sizeCm: 14, depth: 4 },
   { src: "./assets/pencil.webp", label: "pencil", sizeCm: 17, depth: 4 },
-  { src: "./assets/gloves.webp", label: "workGloves", sizeCm: 24, depth: 4 },
+  { src: "./assets/gloves.webp", label: "workGloves", sizeCm: 18, depth: 4 },
 ];
