@@ -1,5 +1,5 @@
 window.experimentSettings = {
-  startAt: "2026-12-11T18:00:00+02:00",
+  startAt: "2026-12-13T19:45:00+02:00",
   participants: {
     crack: 15,
     whole: 16,
