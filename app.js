@@ -10,7 +10,7 @@ const remaining = pool.filter(id => !claimed.has(id));
 
 // Reject duplicate awards, unknown objects and skipped turns before displaying the board.
 if (new Set(ranking).size !== ranking.length || items.size !== ranking.length ||
-    winners.length !== crack.length || winners.length !== pool.length ||
+    winners.length !== crack.length || winners.length > pool.length ||
     ranking.some(id => !items.has(id) || !window.itemCopy[id]) ||
     picks.length !== claimed.size ||
     picks.some(([deposit, prize], i) => deposit !== winners[i] || !pool.includes(prize))) {
@@ -82,14 +82,18 @@ function renderBoard() {
   byId("progress").textContent = "נבחרו " + picks.length + " מתוך " + winners.length;
   byId("remaining").textContent = remaining.length === 1 ? "פרס אחרון" : remaining.length + " זמינים";
   const turn = byId("turn");
-  if (remaining.length) {
+  byId("available").append(...remaining.map(id => itemButton(id, "card")));
+  if (picks.length < winners.length) {
     const next = winners[picks.length];
     turn.append(element("span", "number", String(picks.length + 1)),
       element("strong", "", "עכשיו בתור"), itemButton(next, "mini"));
     const link = element("a", "", "לסדר הבחירה ←");
     link.href = "#queue";
     turn.append(link);
-    byId("available").append(...remaining.map(id => itemButton(id, "card")));
+  } else if (remaining.length) {
+    turn.textContent = "כל המנצחים בחרו פרס.";
+    byId("remaining").textContent = "נותרו במאגר " + remaining.length;
+    byId("pool-hint").textContent = "אלה הפרסים שלא נבחרו. לחצו על חפץ להגדלה ולתיאור.";
   } else {
     turn.textContent = "החלוקה הסתיימה. כל הפרסים נבחרו!";
     byId("pool-hint").textContent = "את כל הפרסים אפשר לראות לצד החפצים הזוכים בסדר הבחירה.";

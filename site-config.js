@@ -9,7 +9,7 @@ window.experimentSettings = {
     "orangeBerryTea", "pinkFlower", "xlCan", "vanillaHalva"
   ],
   crack: [
-    "dinosaurEgg", "clipper", "goldOpener", "fork", "coffeeCard",
+    "clipper", "goldOpener", "fork", "coffeeCard",
     "singaporeDollar", "twoFranc", "chocolateCoins", "coarseSalt", "folicAcid",
     "shekelA", "shekelB", "plaster", "wipe", "pinkFlower", "xlCan"
   ],
