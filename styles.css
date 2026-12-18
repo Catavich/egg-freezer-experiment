@@ -73,7 +73,7 @@ ol {list-style:none;padding:0;background:white;border:1px solid var(--rule);bord
 .row+.row {border-top:1px solid var(--rule)}
 .labels {min-height:0;font-size:.81rem;color:var(--muted);font-weight:bold}
 .mini {text-align:start;gap:10px;font-weight:bold;min-height:46px;line-height:1.2}
-.mini:hover {text-decoration:underline;text-underline-offset:3px}
+button.mini:hover {text-decoration:underline;text-underline-offset:3px}
 .mini .thumb {width:42px;height:45px}
 .row .mini {font-size:.9rem}
 .picked {color:var(--green)}

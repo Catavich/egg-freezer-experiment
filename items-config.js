@@ -31,6 +31,7 @@ window.floatingItems = [
   { src: "./assets/dimes.webp", label: "dimes", sizeCm: 3, depth: 7 },
   { src: "./assets/prideStickers.webp", label: "prideStickers", sizeCm: 14, depth: 4 },
   { src: "./assets/dates.webp", label: "dates", sizeCm: 9, depth: 4 },
-  { src: "./assets/fan.svg", label: "fan", illustration: true, depth: 2 },
+  { src: "./assets/fan.webp", label: "fan", sizeCm: 30, depth: 2 },
   { src: "./assets/cube.svg", label: "cube", illustration: true, depth: 2 },
+  { label: "freshAir" },
 ];

@@ -50,6 +50,11 @@ document.querySelectorAll(".photo").forEach(button => {
 function itemButton(id, style) {
   const {src, illustration} = items.get(id);
   const [title, description] = window.itemCopy[id];
+  if (!src) {
+    const label = element("span", style + " text-only", title);
+    label.dataset.id = id;
+    return label;
+  }
   const button = element("button", style);
   button.dataset.id = id;
   button.setAttribute("aria-haspopup", "dialog");
@@ -79,8 +84,10 @@ function renderBoard() {
     turn.append(link);
   } else if (remaining.length) {
     turn.textContent = "כל המנצחים בחרו פרס.";
-    byId("remaining").textContent = "נותרו במאגר " + remaining.length;
-    byId("pool-hint").textContent = "אלה הפרסים שלא נבחרו. לחצו על תמונה להגדלה.";
+    byId("remaining").textContent = remaining.length === 1 ? "נשאר פרס אחד" : "נותרו במאגר " + remaining.length;
+    byId("pool-hint").textContent = remaining.length === 1
+      ? "זה הפרס שלא נבחר. לחצו על התמונה להגדלה."
+      : "אלה הפרסים שלא נבחרו. לחצו על תמונה להגדלה.";
   } else {
     turn.textContent = "החלוקה הסתיימה. כל הפרסים נבחרו!";
     byId("pool-hint").textContent = "את כל הפרסים אפשר לראות לצד החפצים הזוכים בסדר הבחירה.";

@@ -6,12 +6,12 @@ window.experimentSettings = {
     "workGloves", "coffeeCard", "earbuds", "singaporeDollar", "twoFranc",
     "dimes", "prideStickers", "chocolateCoins", "dates", "coarseSalt",
     "folicAcid", "shekelA", "shekelB", "plaster", "pencil", "wipe",
-    "orangeBerryTea", "pinkFlower", "xlCan", "vanillaHalva"
+    "orangeBerryTea", "pinkFlower", "xlCan", "vanillaHalva", "freshAir"
   ],
   crack: [
     "clipper", "goldOpener", "fork", "coffeeCard",
     "singaporeDollar", "twoFranc", "chocolateCoins", "coarseSalt", "folicAcid",
-    "shekelA", "shekelB", "plaster", "wipe", "pinkFlower", "xlCan"
+    "shekelA", "shekelB", "plaster", "wipe", "pinkFlower", "xlCan", "freshAir"
   ],
   // Append one [deposit key, prize key] per confirmed turn. Never store names.
   picks: []
