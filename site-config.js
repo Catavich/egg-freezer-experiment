@@ -1,12 +1,18 @@
+// Each deposit has its own anonymous key. Order is highest value first.
 window.experimentSettings = {
-  startAt: "2026-12-13T19:45:00+02:00",
-  participants: {
-    crack: 15,
-    whole: 16,
-    sample: false,
-  },
-  links: {
-    join: "https://wa.me/972587258000",
-    updates: "https://chat.whatsapp.com/FatnBzc5sWv5WHfrbhvPUi",
-  },
+  ranking: [
+    "parkingPass", "kariot", "moomin", "dinosaurEgg", "cube", "saltedCoffee",
+    "phoneHolder", "dryEraseMarkers", "clipper", "goldOpener", "fork", "fan",
+    "workGloves", "coffeeCard", "earbuds", "singaporeDollar", "twoFranc",
+    "dimes", "prideStickers", "chocolateCoins", "dates", "coarseSalt",
+    "folicAcid", "shekelA", "shekelB", "plaster", "pencil", "wipe",
+    "orangeBerryTea", "pinkFlower", "xlCan", "vanillaHalva"
+  ],
+  crack: [
+    "dinosaurEgg", "clipper", "goldOpener", "fork", "coffeeCard",
+    "singaporeDollar", "twoFranc", "chocolateCoins", "coarseSalt", "folicAcid",
+    "shekelA", "shekelB", "plaster", "wipe", "pinkFlower", "xlCan"
+  ],
+  // Append one [deposit key, prize key] per confirmed turn. Never store names.
+  picks: []
 };

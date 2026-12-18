@@ -1,115 +1,129 @@
 "use strict";
+const byId = id => document.getElementById(id);
+const { ranking, crack, picks } = window.experimentSettings;
+const items = new Map(window.floatingItems.map(item => [item.label, item]));
+const winners = ranking.filter(id => crack.includes(id));
+const pool = ranking.filter(id => !crack.includes(id));
+const chosen = new Map(picks);
+const claimed = new Set(chosen.values());
+const remaining = pool.filter(id => !claimed.has(id));
 
-const settings = window.experimentSettings;
-const copy = window.experimentCopy;
-const byId = (id) => document.getElementById(id);
-const numberFormat = new Intl.NumberFormat("he-IL");
-const paddedNumber = new Intl.NumberFormat("he-IL", { minimumIntegerDigits: 2 });
-const percentFormat = new Intl.NumberFormat("he-IL", { style: "percent" });
+// Reject duplicate awards, unknown objects and skipped turns before displaying the board.
+if (new Set(ranking).size !== ranking.length || items.size !== ranking.length ||
+    winners.length !== crack.length || winners.length !== pool.length ||
+    ranking.some(id => !items.has(id) || !window.itemCopy[id]) ||
+    picks.length !== claimed.size ||
+    picks.some(([deposit, prize], i) => deposit !== winners[i] || !pool.includes(prize))) {
+  throw new Error("Invalid prize configuration");
+}
 
-function renderCopy() {
-  document.querySelectorAll("[data-copy]").forEach((element) => {
-    element.textContent = copy[element.dataset.copy];
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+const viewer = byId("viewer");
+const viewport = byId("viewport");
+const enlarge = byId("enlarge");
+function setZoom(active) {
+  const text = active ? "הקטנת התמונה" : "הגדלת התמונה";
+  enlarge.classList.toggle("large", active);
+  enlarge.setAttribute("aria-pressed", String(active));
+  enlarge.setAttribute("aria-label", text);
+  byId("scale").textContent = text;
+  viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+  viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+}
+function showDetail(src, title, description, note = "") {
+  byId("detail-image").src = src;
+  byId("detail-image").alt = title;
+  byId("detail-name").textContent = title;
+  byId("description").textContent = description;
+  byId("size").textContent = note;
+  viewer.showModal();
+  viewer.scrollTop = 0;
+  setZoom(false);
+}
+enlarge.onclick = byId("scale").onclick = () => setZoom(!enlarge.classList.contains("large"));
+byId("close").onclick = () => viewer.close();
+viewer.onclick = event => {
+  if (event.target !== viewer) return;
+  const {left, right, top, bottom} = viewer.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) viewer.close();
+};
+document.querySelectorAll(".photo").forEach(button => {
+  const image = button.querySelector("img");
+  button.onclick = () => showDetail(image.src, button.nextElementSibling.textContent,
+    image.alt + ". אחרי 24 שעות במקפיא נראו סדקים בכל שלוש הביצים.");
+});
+
+function itemButton(id, style) {
+  const {src, sizeCm, illustration} = items.get(id);
+  const [title, description] = window.itemCopy[id];
+  const button = element("button", style);
+  button.dataset.id = id;
+  button.setAttribute("aria-haspopup", "dialog");
+  const image = element("img", "thumb");
+  image.alt = "";
+  image.loading = "lazy";
+  image.src = src;
+  button.append(image, element("span", "name", title));
+  if (illustration && style === "card") button.append(element("small", "placeholder", "איור"));
+  const note = illustration ? "איור להמחשה בלבד" :
+    "גודל משוער בצד הארוך · " + sizeCm + " ס״מ";
+  button.onclick = () => showDetail(src, title, description, note);
+  return button;
+}
+
+function renderBoard() {
+  byId("votes").textContent = winners.length + " בחרו ב״תיסדק״ ו־" + pool.length + " בחרו ב״תישאר שלמה״.";
+  byId("progress").textContent = "נבחרו " + picks.length + " מתוך " + winners.length;
+  byId("remaining").textContent = remaining.length === 1 ? "פרס אחרון" : remaining.length + " זמינים";
+  const turn = byId("turn");
+  if (remaining.length) {
+    const next = winners[picks.length];
+    turn.append(element("span", "number", String(picks.length + 1)),
+      element("strong", "", "עכשיו בתור"), itemButton(next, "mini"));
+    const link = element("a", "", "לסדר הבחירה ←");
+    link.href = "#queue";
+    turn.append(link);
+    byId("available").append(...remaining.map(id => itemButton(id, "card")));
+  } else {
+    turn.textContent = "החלוקה הסתיימה. כל הפרסים נבחרו!";
+    byId("pool-hint").textContent = "את כל הפרסים אפשר לראות לצד החפצים הזוכים בסדר הבחירה.";
+  }
+  winners.forEach((id, index) => {
+    const prize = chosen.get(id);
+    const current = index === picks.length;
+    const row = element("li", "row" + (current ? " current" : ""));
+    if (current) row.setAttribute("aria-current", "step");
+    row.append(element("span", "number", String(index+1)), itemButton(id, "mini"),
+      prize ? itemButton(prize, "mini picked") : element("span", "waiting", current ? "עכשיו בתור" : "טרם נבחר"));
+    byId("winners").append(row);
   });
-  document.querySelectorAll("[data-copy-label]").forEach((element) => {
-    element.setAttribute("aria-label", copy[element.dataset.copyLabel]);
+}
+function syncView() {
+  const queue = location.hash === "#queue";
+  document.querySelector(".board").classList.toggle("show-queue", queue);
+  document.querySelectorAll(".switch a").forEach(link => {
+    link.setAttribute("aria-current", String(queue === (link.hash === "#queue")));
   });
 }
-
-function startCountdown() {
-  const start = new Date(settings.startAt);
-  const hour = 60 * 60 * 1000;
-  const end = start.getTime() + 24 * hour;
-  const clock = byId("clock");
-  const label = byId("countdown-label");
-
-  if (!Number.isFinite(end)) {
-    clock.hidden = true;
-    label.textContent = copy.countdown.unknown;
-    return;
+renderBoard();
+syncView();
+window.addEventListener("hashchange", () => {
+  syncView();
+  if (["#pool", "#queue"].includes(location.hash)) {
+    const target = matchMedia("(max-width: 860px)").matches ? document.querySelector(".board") : document.querySelector(location.hash);
+    target.scrollIntoView();
   }
+});
 
-  const daysCell = byId("days");
-  const hoursCell = byId("hours");
-  const minutesCell = byId("minutes");
-  const secondsCell = byId("seconds");
-  let displayedSeconds;
-  let phase;
-
-  function renderCountdown() {
-    const now = Date.now();
-    const nextPhase = now < start ? "before" : now < end ? "during" : "after";
-    if (nextPhase !== phase) {
-      phase = nextPhase;
-      label.textContent = copy.countdown[phase];
-      clock.hidden = phase === "after";
-    }
-    if (phase === "after") return;
-
-    const deadline = phase === "before" ? start.getTime() : end;
-    const remainingSeconds = Math.ceil((deadline - now) / 1000);
-    if (remainingSeconds === displayedSeconds) return;
-    displayedSeconds = remainingSeconds;
-    daysCell.textContent = numberFormat.format(Math.floor(remainingSeconds / 86400));
-    hoursCell.textContent = paddedNumber.format(Math.floor(remainingSeconds / 3600) % 24);
-    minutesCell.textContent = paddedNumber.format(Math.floor(remainingSeconds / 60) % 60);
-    secondsCell.textContent = paddedNumber.format(remainingSeconds % 60);
-  }
-
-  renderCountdown();
-  if (phase !== "after") {
-    const timer = window.setInterval(() => {
-      renderCountdown();
-      if (phase === "after") window.clearInterval(timer);
-    }, 200);
-  }
-}
-
-function participantCount(value) {
-  return Number.isSafeInteger(value) && value > 0 ? value : 0;
-}
-
-function renderTeams() {
-  const crack = participantCount(settings.participants.crack);
-  const whole = participantCount(settings.participants.whole);
-  const total = crack + whole;
-  byId("data-note").hidden = !settings.participants.sample;
-
-  if (total === 0) {
-    byId("team-numbers").hidden = true;
-    byId("split-bar").hidden = true;
-    byId("empty-teams").hidden = false;
-    return;
-  }
-
-  byId("crack-count").textContent = numberFormat.format(crack);
-  byId("whole-count").textContent = numberFormat.format(whole);
-  byId("team-counts").hidden = false;
-
-  const crackPercent = Math.round(100 * crack / total);
-  byId("crack-percent").textContent = percentFormat.format(crackPercent / 100);
-  byId("whole-percent").textContent = percentFormat.format((100 - crackPercent) / 100);
-  byId("crack-bar").style.inlineSize = `${100 * crack / total}%`;
-}
-
-function enableWhatsAppLink(id, value, message) {
-  if (!value) return;
-
-  let url;
-  try {
-    url = new URL(value);
-  } catch {
-    return;
-  }
-  const whatsappHosts = ["wa.me", "api.whatsapp.com", "chat.whatsapp.com", "www.whatsapp.com", "whatsapp.com"];
-  if (url.protocol !== "https:" || !whatsappHosts.includes(url.hostname)) return;
-  if (message) url.searchParams.set("text", message);
-
-  const link = byId(id);
-  link.href = url.href;
-  link.removeAttribute("aria-disabled");
-  link.querySelector(".link-status").hidden = true;
-}
+byId("gallery").addEventListener("toggle", () => {
+  if (byId("gallery").open && !byId("float-layer").childElementCount) renderFloatingItems();
+});
 
 function renderFloatingItems() {
   const layer = byId("float-layer");
@@ -138,9 +152,18 @@ function renderFloatingItems() {
     { x: .58, y: .57, vx: 18, vy: -19, angle: .15, spin: -.22 },
     { x: .76, y: .29, vx: -16, vy: 17, angle: -.09, spin: .19 },
     { x: .26, y: .82, vx: 17, vy: -14, angle: .09, spin: .21 },
+    { x: .91, y: .47, vx: -17, vy: 14, angle: -.14, spin: .22 },
+    { x: .39, y: .66, vx: 19, vy: -16, angle: .09, spin: -.21 },
+    { x: .35, y: .08, vx: -14, vy: 18, angle: .15, spin: .29 },
+    { x: .09, y: .74, vx: 16, vy: -13, angle: -.19, spin: -.24 },
+    { x: .64, y: .49, vx: 15, vy: -17, angle: .12, spin: .2 },
+    { x: .26, y: .54, vx: -16, vy: 15, angle: -.13, spin: -.18 },
+    { x: .72, y: .68, vx: -16, vy: 12, angle: -.13, spin: .25 },
+    { x: .58, y: .26, vx: 17, vy: 14, angle: .15, spin: -.20 },
+    { x: .39, y: .83, vx: -18, vy: 17, angle: -.09, spin: .19 },
   ];
   const images = (window.floatingItems ?? []).filter((item) => typeof item?.src === "string" && item.src.trim());
-  const slots = images.length ? images.slice(0, layouts.length) : Array(3).fill(null);
+  const slots = images.filter(item => !item.illustration);
   let width = 0;
   let height = 0;
   let frame = null;
@@ -152,7 +175,7 @@ function renderFloatingItems() {
     const sizeCm = item?.sizeCm;
     const depth = item?.depth;
     const floater = {
-      ...layouts[index],
+      ...layouts[index % layouts.length],
       slot,
       sizeCm: Number.isFinite(sizeCm) && sizeCm > 0 ? sizeCm : item ? 10 : 5,
     };
@@ -161,7 +184,7 @@ function renderFloatingItems() {
     if (item) {
       const image = document.createElement("img");
       floater.image = image;
-      image.alt = copy.itemLabels[item.label] ?? "";
+      image.alt = window.itemCopy[item.label][0];
       image.decoding = "async";
       image.loading = "lazy";
       image.addEventListener("load", resizeArena, { once: true });
@@ -247,13 +270,12 @@ function renderFloatingItems() {
 
   resizeArena();
   new ResizeObserver(resizeArena).observe(layer);
-  setPaused(reduceMotion.matches);
-  reduceMotion.addEventListener("change", (event) => setPaused(event.matches));
+  let visible = false;
+  const update = () => setPaused(!visible || reduceMotion.matches || !byId("gallery").open);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(layer);
+  reduceMotion.addEventListener("change", update);
+  byId("gallery").addEventListener("toggle", update);
 }
-
-renderCopy();
-startCountdown();
-renderTeams();
-enableWhatsAppLink("join-link", settings.links.join, copy.joinMessage);
-enableWhatsAppLink("updates-link", settings.links.updates);
-renderFloatingItems();

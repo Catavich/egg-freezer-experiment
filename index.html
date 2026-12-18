@@ -3,77 +3,102 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f8fa">
-  <meta name="description" content="&#x5e0;&#x5db;&#x5e0;&#x5d9;&#x5e1; &#x5d1;&#x5d9;&#x5e6;&#x5d4; &#x5dc;&#x5de;&#x5e7;&#x5e4;&#x5d9;&#x5d0; &#x5dc;&#x5de;&#x5e9;&#x5da; 24 &#x5e9;&#x5e2;&#x5d5;&#x5ea; &#x5d5;&#x5e0;&#x5d1;&#x5d3;&#x5d5;&#x5e7; &#x5d0;&#x5dd; &#x5d4;&#x5e7;&#x5dc;&#x5d9;&#x5e4;&#x5d4; &#x5e0;&#x5e1;&#x5d3;&#x5e7;&#x5d4;.">
+  <meta name="theme-color" content="#f8f7ef">
+  <meta name="description" content="אחרי 24 שעות בשני מקפיאים כל שש הביצים נסדקו. צפו בתוצאות, בדקו מה נשאר במאגר הפרסים וגלו מי בוחר עכשיו.">
+  <link rel="preload" href="./assets/fonts/hillelclm-medium-webfont.woff" as="font" type="font/woff" crossorigin>
   <title>&#x5d1;&#x5d9;&#x5e6;&#x5d4; &#x5e7;&#x5e4;&#x5d5;&#x5d0;&#x5d4;</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ctext%20x%3D'32'%20y%3D'50'%20text-anchor%3D'middle'%20font-size%3D'52'%20font-family%3D'Segoe%20UI%20Emoji%2C%20Apple%20Color%20Emoji%2C%20Noto%20Color%20Emoji%2C%20sans-serif'%3E%26%23x1f95a%3B%3C%2Ftext%3E%3C%2Fsvg%3E">
-  <link rel="preload" href="./assets/fonts/hillelclm-medium-webfont.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=5cedf22a71">
-  <script src="./site-config.js?v=20261213-1945" defer></script>
-  <script src="./items-config.js?v=935253b0b5" defer></script>
-  <script src="./copy.js?v=20261213-1945" defer></script>
-  <script src="./app.js?v=33c7697225" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=a7785125f260">
+  <script src="./site-config.js?v=aa140fc1883b" defer></script>
+  <script src="./items-config.js?v=765dab231b8c" defer></script>
+  <script src="./copy.js?v=da995c07b66d" defer></script>
+  <script src="./app.js?v=614d8f837eaf" defer></script>
 </head>
 <body>
-  <main class="shell" id="main">
-    <section class="hero" aria-labelledby="page-title">
-      <h1 id="page-title" data-copy="pageTitle"></h1>
-
-      <div class="countdown">
-        <p class="countdown-label" id="countdown-label"></p>
-        <div class="clock" role="timer" aria-labelledby="countdown-label" id="clock">
-          <div class="clock-cell"><span id="seconds" class="clock-value" dir="ltr">&ndash;</span><span data-copy="seconds"></span></div>
-          <div class="clock-cell"><span id="minutes" class="clock-value" dir="ltr">&ndash;</span><span data-copy="minutes"></span></div>
-          <div class="clock-cell"><span id="hours" class="clock-value" dir="ltr">&ndash;</span><span data-copy="hours"></span></div>
-          <div class="clock-cell"><span id="days" class="clock-value" dir="ltr">&ndash;</span><span data-copy="days"></span></div>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  </svg>
+  <header class="shell">
+    <a class="brand" href="#results">
+      <svg viewBox="0 0 48 50" width="40" height="43" aria-hidden="true">
+        <path d="M7 27Q16 -5 28 4Q42 12 41 32C39 52 1 51 7 27Z" fill="white" stroke="currentColor" stroke-width="2.7"/>
+        <circle cx="23" cy="31" r="10" fill="#ffbd2f"/>
+        <path d="m27 4-7 10 7 2-6 6" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6" fill="none"/>
+      </svg>ניסוי הביצה במקפיא
+    </a>
+    <nav><a href="#results">התוצאות</a><a href="#prizes">מאגר הפרסים</a><a href="#queue">סדר הבחירה</a></nav>
+  </header>
+  <main>
+    <section id="results" class="shell hero">
+      <div class="headline">
+        <div class="eyebrow"><span></span>הניסוי הסתיים</div>
+        <h1>כל הביצים <em>נסדקו!</em></h1>
+        <p class="lead">שני מקפיאים, 24 שעות, שש ביצים סדוקות.</p>
+      </div>
+      <div class="photos">
+        <figure>
+          <button class="photo" type="button" aria-label="הגדלת התמונה מנווה אמריקה">
+            <img src="./assets/neve-america.webp" alt="שלוש ביצים סדוקות מוחזקות מול המצלמה" fetchpriority="high">
+            <svg class="icon"><use href="#zoom"/></svg>
+          </button>
+          <figcaption><svg class="icon"><use href="#pin"/></svg>נווה אמריקה</figcaption>
+        </figure>
+        <figure>
+          <button class="photo" type="button" aria-label="הגדלת התמונה ממעונות קנדה בניינים">
+            <img src="./assets/canada.webp" alt="שלוש ביצים על השולחן עם סדקים לאורך הקליפות" fetchpriority="high">
+            <svg class="icon"><use href="#zoom"/></svg>
+          </button>
+          <figcaption><svg class="icon"><use href="#pin"/></svg>מעונות קנדה בניינים</figcaption>
+        </figure>
+      </div>
+      <div class="method">
+        <h2>איך בדקנו?</h2>
+        <p>לפני ההקפאה כל משתתף הפקיד חפץ ובחר תחזית. <strong id="votes"></strong></p>
+        <p>הכנסנו שלוש ביצים למקפיא בנווה אמריקה ושלוש למקפיא במעונות קנדה בניינים. כעבור 24 שעות הוצאנו את הביצים ובדקנו את הקליפות בשני המקומות.</p>
+        <p><strong>מצאנו סדקים בכל שש הקליפות.</strong> הקבוצה שחזתה שהביצה תיסדק ניצחה.</p>
+        <a class="action" href="#prizes">לחלוקת הפרסים <svg class="icon"><use href="#down"/></svg></a>
+      </div>
+    </section>
+    <section class="awards" id="prizes">
+      <div class="shell">
+        <h2>חלוקת הפרסים</h2>
+        <p class="rules">כל מי שניחש נכון מקבל בחזרה את החפץ שהפקיד ובוחר פרס אחד מחפצי הקבוצה שהפסידה. מי שהפקיד את החפץ היקר ביותר בוחר ראשון, והשאר לפי דירוג הערך.</p>
+        <div id="turn"></div>
+        <nav class="switch" aria-label="תצוגת חלוקת הפרסים"><a href="#pool">מאגר הפרסים</a><a href="#queue">סדר הבחירה</a></nav>
+        <div class="board">
+          <section id="pool">
+            <h3>מאגר הפרסים <span id="remaining"></span></h3>
+            <p id="pool-hint">לחצו להגדלה ולתיאור. בחירות מתעדכנות כאן אחרי הדיווח.</p>
+            <div class="grid" id="available"></div>
+          </section>
+          <section id="queue">
+            <h3>סדר הבחירה <span id="progress"></span></h3>
+            <p>לאחר כל בחירה הפרס עובר מהמאגר לשורה של החפץ הזוכה.</p>
+            <div class="row labels"><span>תור</span><span>החפץ שהופקד</span><span>הפרס שנבחר</span></div>
+            <ol id="winners"></ol>
+          </section>
         </div>
       </div>
     </section>
-
-    <section class="teams" id="teams" data-copy-label="participantSplit">
-      <div class="team-numbers" id="team-numbers">
-        <div class="team team-crack">
-          <span class="team-dot" aria-hidden="true"></span>
-          <span class="team-name" data-copy="crackTeam"></span>
-          <strong class="percentage" id="crack-percent" dir="ltr">&ndash;</strong>
-        </div>
-        <div class="team team-whole">
-          <span class="team-dot" aria-hidden="true"></span>
-          <span class="team-name" data-copy="wholeTeam"></span>
-          <strong class="percentage" id="whole-percent" dir="ltr">&ndash;</strong>
-        </div>
-      </div>
-      <div class="split-bar" id="split-bar" aria-hidden="true"><span id="crack-bar"></span></div>
-      <p class="team-counts" id="team-counts" hidden><span id="crack-count"></span> <span data-copy="versus"></span> <span id="whole-count"></span></p>
-      <p class="empty-teams" id="empty-teams" data-copy="noParticipants" hidden></p>
-      <p class="data-note" id="data-note" data-copy="sampleData" hidden></p>
-    </section>
-
-    <section class="details" id="details" data-copy-label="detailsLabel">
-      <p data-copy="experimentDetails"></p>
-      <p data-copy="participationDetails"></p>
-      <p data-copy="prizeDetails"></p>
-    </section>
-
-    <section class="floating-items" id="floating-items" data-copy-label="floatingArea">
-      <div class="float-arena">
-        <p class="float-caption" data-copy="floatingCaption"></p>
-        <div class="float-layer" id="float-layer"></div>
-      </div>
-    </section>
-
-    <section class="links" id="links" data-copy-label="linksLabel">
-      <div class="link-grid">
-        <a class="link-item link-primary" id="join-link" aria-disabled="true">
-          <span class="link-title" data-copy="joinLink"></span>
-          <span class="link-status" data-copy="linkPending"></span>
-        </a>
-        <a class="link-item link-secondary" id="updates-link" aria-disabled="true">
-          <span class="link-title" data-copy="updatesLink"></span>
-          <span class="link-status" data-copy="linkPending"></span>
-        </a>
-      </div>
-    </section>
+    <details class="shell" id="gallery">
+      <summary>גלריית החפצים הצפים</summary>
+      <div class="float-arena"><div id="float-layer" class="float-layer"></div></div>
+    </details>
   </main>
+  <dialog id="viewer" aria-labelledby="detail-name" aria-describedby="description" dir="rtl">
+    <div class="dialog-head">
+      <h2 id="detail-name"></h2>
+      <button id="close" aria-label="סגירה" autofocus>×</button>
+    </div>
+    <div id="viewport" dir="ltr">
+      <button id="enlarge" aria-label="הגדלת התמונה" aria-pressed="false">
+        <img id="detail-image" alt="">
+      </button>
+    </div>
+    <div class="info"><p id="description"></p><p id="size"></p></div>
+    <button id="scale">הגדלת התמונה</button>
+  </dialog>
 </body>
 </html>
