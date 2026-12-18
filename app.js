@@ -25,28 +25,15 @@ function element(tag, className, text) {
 }
 
 const viewer = byId("viewer");
-const viewport = byId("viewport");
-const enlarge = byId("enlarge");
-function setZoom(active) {
-  const text = active ? "הקטנת התמונה" : "הגדלת התמונה";
-  enlarge.classList.toggle("large", active);
-  enlarge.setAttribute("aria-pressed", String(active));
-  enlarge.setAttribute("aria-label", text);
-  byId("scale").textContent = text;
-  viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
-  viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
-}
 function showDetail(src, title, description, note = "") {
   byId("detail-image").src = src;
   byId("detail-image").alt = title;
   byId("detail-name").textContent = title;
   byId("description").textContent = description;
-  byId("size").textContent = note;
+  byId("image-note").textContent = note;
   viewer.showModal();
   viewer.scrollTop = 0;
-  setZoom(false);
 }
-enlarge.onclick = byId("scale").onclick = () => setZoom(!enlarge.classList.contains("large"));
 byId("close").onclick = () => viewer.close();
 viewer.onclick = event => {
   if (event.target !== viewer) return;
@@ -60,7 +47,7 @@ document.querySelectorAll(".photo").forEach(button => {
 });
 
 function itemButton(id, style) {
-  const {src, sizeCm, illustration} = items.get(id);
+  const {src, illustration} = items.get(id);
   const [title, description] = window.itemCopy[id];
   const button = element("button", style);
   button.dataset.id = id;
@@ -71,8 +58,7 @@ function itemButton(id, style) {
   image.src = src;
   button.append(image, element("span", "name", title));
   if (illustration && style === "card") button.append(element("small", "placeholder", "איור"));
-  const note = illustration ? "איור להמחשה בלבד" :
-    "גודל משוער בצד הארוך · " + sizeCm + " ס״מ";
+  const note = illustration ? "איור להמחשה בלבד" : "";
   button.onclick = () => showDetail(src, title, description, note);
   return button;
 }
