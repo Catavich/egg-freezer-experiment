@@ -30,6 +30,7 @@ function showDetail(src, title, description, note = "") {
   byId("detail-image").alt = title;
   byId("detail-name").textContent = title;
   byId("description").textContent = description;
+  byId("description").parentElement.hidden = !description && !note;
   byId("image-note").textContent = note;
   viewer.showModal();
   viewer.scrollTop = 0;
@@ -43,7 +44,7 @@ viewer.onclick = event => {
 document.querySelectorAll(".photo").forEach(button => {
   const image = button.querySelector("img");
   button.onclick = () => showDetail(image.src, button.nextElementSibling.textContent,
-    image.alt + ". אחרי 24 שעות במקפיא נראו סדקים בכל שלוש הביצים.");
+    "אחרי 24 שעות, 3 מתוך 3 נסדקו.");
 });
 
 function itemButton(id, style) {
@@ -79,7 +80,7 @@ function renderBoard() {
   } else if (remaining.length) {
     turn.textContent = "כל המנצחים בחרו פרס.";
     byId("remaining").textContent = "נותרו במאגר " + remaining.length;
-    byId("pool-hint").textContent = "אלה הפרסים שלא נבחרו. לחצו על חפץ להגדלה ולתיאור.";
+    byId("pool-hint").textContent = "אלה הפרסים שלא נבחרו. לחצו על תמונה להגדלה.";
   } else {
     turn.textContent = "החלוקה הסתיימה. כל הפרסים נבחרו!";
     byId("pool-hint").textContent = "את כל הפרסים אפשר לראות לצד החפצים הזוכים בסדר הבחירה.";
