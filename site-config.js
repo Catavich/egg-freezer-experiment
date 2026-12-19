@@ -16,6 +16,8 @@ window.experimentSettings = {
   // Append one [deposit key, prize key] per confirmed turn. Never store names.
   picks: [
     ["clipper", "kariot"],
-    ["goldOpener", "parkingPass"]
+    ["goldOpener", "parkingPass"],
+    ["fork", "dinosaurEgg"],
+    ["twoFranc", "dryEraseMarkers"]
   ]
 };
