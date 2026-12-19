@@ -19,6 +19,7 @@ window.experimentSettings = {
     ["goldOpener", "parkingPass"],
     ["fork", "dinosaurEgg"],
     ["twoFranc", "dryEraseMarkers"],
-    ["coffeeCard", "moomin"]
+    ["coffeeCard", "moomin"],
+    ["singaporeDollar", "saltedCoffee"]
   ]
 };
