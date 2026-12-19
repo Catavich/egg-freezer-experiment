@@ -3,7 +3,7 @@ window.experimentSettings = {
   ranking: [
     "parkingPass", "kariot", "moomin", "dinosaurEgg", "cube", "saltedCoffee",
     "phoneHolder", "dryEraseMarkers", "clipper", "goldOpener", "fork", "fan",
-    "workGloves", "twoFranc", "coffeeCard", "earbuds", "singaporeDollar",
+    "twoFranc", "coffeeCard", "earbuds", "singaporeDollar",
     "dimes", "prideStickers", "chocolateCoins", "dates", "coarseSalt",
     "folicAcid", "shekelA", "shekelB", "plaster", "pencil", "wipe",
     "orangeBerryTea", "pinkFlower", "xlCan", "vanillaHalva", "freshAir"

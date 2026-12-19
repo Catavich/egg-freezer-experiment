@@ -70,7 +70,6 @@ function itemButton(id, style) {
 }
 
 function renderBoard() {
-  byId("votes").textContent = winners.length + " בחרו ב״תיסדק״ ו־" + pool.length + " בחרו ב״תישאר שלמה״.";
   byId("progress").textContent = "נבחרו " + picks.length + " מתוך " + winners.length;
   byId("remaining").textContent = remaining.length === 1 ? "פרס אחרון" : remaining.length + " זמינים";
   const turn = byId("turn");
