@@ -18,6 +18,7 @@ window.experimentSettings = {
     ["clipper", "kariot"],
     ["goldOpener", "parkingPass"],
     ["fork", "dinosaurEgg"],
-    ["twoFranc", "dryEraseMarkers"]
+    ["twoFranc", "dryEraseMarkers"],
+    ["coffeeCard", "moomin"]
   ]
 };
