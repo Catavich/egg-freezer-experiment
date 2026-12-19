@@ -14,5 +14,8 @@ window.experimentSettings = {
     "shekelA", "shekelB", "plaster", "wipe", "pinkFlower", "xlCan", "freshAir"
   ],
   // Append one [deposit key, prize key] per confirmed turn. Never store names.
-  picks: []
+  picks: [
+    ["clipper", "kariot"],
+    ["goldOpener", "parkingPass"]
+  ]
 };
