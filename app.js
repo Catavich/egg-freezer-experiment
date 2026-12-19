@@ -2,7 +2,7 @@
 const byId = id => document.getElementById(id);
 const { ranking, crack, picks } = window.experimentSettings;
 const items = new Map(window.floatingItems.map(item => [item.label, item]));
-const winners = ranking.filter(id => crack.includes(id));
+const winners = crack;
 const pool = ranking.filter(id => !crack.includes(id));
 const chosen = new Map(picks);
 const claimed = new Set(chosen.values());
@@ -10,7 +10,7 @@ const remaining = pool.filter(id => !claimed.has(id));
 
 // Reject duplicate awards, unknown objects and skipped turns before displaying the board.
 if (new Set(ranking).size !== ranking.length || items.size !== ranking.length ||
-    winners.length !== crack.length || winners.length > pool.length ||
+    new Set(winners).size !== winners.length || winners.some(id => !items.has(id)) ||
     ranking.some(id => !items.has(id) || !window.itemCopy[id]) ||
     picks.length !== claimed.size ||
     picks.some(([deposit, prize], i) => deposit !== winners[i] || !pool.includes(prize))) {
@@ -70,11 +70,11 @@ function itemButton(id, style) {
 }
 
 function renderBoard() {
-  byId("progress").textContent = "נבחרו " + picks.length + " מתוך " + winners.length;
+  byId("progress").textContent = picks.length + " מתוך " + winners.length + " בחרו";
   byId("remaining").textContent = remaining.length === 1 ? "פרס אחרון" : remaining.length + " זמינים";
   const turn = byId("turn");
   byId("available").append(...remaining.map(id => itemButton(id, "card")));
-  if (picks.length < winners.length) {
+  if (picks.length < winners.length && remaining.length) {
     const next = winners[picks.length];
     turn.append(element("span", "number", String(picks.length + 1)),
       element("strong", "", "עכשיו בתור"), itemButton(next, "mini"));
@@ -88,12 +88,14 @@ function renderBoard() {
       ? "זה הפרס שלא נבחר. לחצו על התמונה להגדלה."
       : "אלה הפרסים שלא נבחרו. לחצו על תמונה להגדלה.";
   } else {
-    turn.textContent = "החלוקה הסתיימה. כל הפרסים נבחרו!";
+    turn.textContent = picks.length < winners.length
+      ? "כל הפרסים במאגר נבחרו. יש מנצחים שעדיין ממתינים לפרס."
+      : "החלוקה הסתיימה. כל הפרסים נבחרו!";
     byId("pool-hint").textContent = "את כל הפרסים אפשר לראות לצד החפצים הזוכים בסדר הבחירה.";
   }
   winners.forEach((id, index) => {
     const prize = chosen.get(id);
-    const current = index === picks.length;
+    const current = remaining.length > 0 && index === picks.length;
     const row = element("li", "row" + (current ? " current" : ""));
     if (current) row.setAttribute("aria-current", "step");
     row.append(element("span", "number", String(index+1)), itemButton(id, "mini"),

@@ -8,9 +8,10 @@ window.experimentSettings = {
     "folicAcid", "shekelA", "shekelB", "plaster", "pencil", "wipe",
     "orangeBerryTea", "pinkFlower", "xlCan", "vanillaHalva", "freshAir"
   ],
+  // Selection order. The fan joins after the six already confirmed picks.
   crack: [
     "clipper", "goldOpener", "fork", "twoFranc", "coffeeCard",
-    "singaporeDollar", "chocolateCoins", "coarseSalt", "folicAcid",
+    "singaporeDollar", "fan", "chocolateCoins", "coarseSalt", "folicAcid",
     "shekelA", "shekelB", "plaster", "wipe", "pinkFlower", "xlCan", "freshAir"
   ],
   // Append one [deposit key, prize key] per confirmed turn. Never store names.
