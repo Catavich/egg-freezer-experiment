@@ -21,6 +21,7 @@ window.experimentSettings = {
     ["fork", "dinosaurEgg"],
     ["twoFranc", "dryEraseMarkers"],
     ["coffeeCard", "moomin"],
-    ["singaporeDollar", "saltedCoffee"]
+    ["singaporeDollar", "saltedCoffee"],
+    ["fan", "cube"]
   ]
 };
