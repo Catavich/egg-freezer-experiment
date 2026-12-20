@@ -26,6 +26,7 @@ window.experimentSettings = {
     ["chocolateCoins", "prideStickers"],
     ["coarseSalt", "orangeBerryTea"],
     ["folicAcid", "dimes"],
-    ["shekelA", "dates"]
+    ["shekelA", "dates"],
+    ["shekelB", "phoneHolder"]
   ]
 };
