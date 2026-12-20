@@ -22,6 +22,7 @@ window.experimentSettings = {
     ["twoFranc", "dryEraseMarkers"],
     ["coffeeCard", "moomin"],
     ["singaporeDollar", "saltedCoffee"],
-    ["fan", "cube"]
+    ["fan", "cube"],
+    ["chocolateCoins", "prideStickers"]
   ]
 };
