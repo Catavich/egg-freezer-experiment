@@ -25,6 +25,7 @@ window.experimentSettings = {
     ["fan", "cube"],
     ["chocolateCoins", "prideStickers"],
     ["coarseSalt", "orangeBerryTea"],
-    ["folicAcid", "dimes"]
+    ["folicAcid", "dimes"],
+    ["shekelA", "dates"]
   ]
 };
