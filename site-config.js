@@ -27,6 +27,8 @@ window.experimentSettings = {
     ["coarseSalt", "orangeBerryTea"],
     ["folicAcid", "dimes"],
     ["shekelA", "dates"],
-    ["shekelB", "phoneHolder"]
+    ["shekelB", "phoneHolder"],
+    ["plaster", "earbuds"],
+    ["wipe", "pencil"]
   ]
 };
