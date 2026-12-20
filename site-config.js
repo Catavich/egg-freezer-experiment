@@ -23,6 +23,8 @@ window.experimentSettings = {
     ["coffeeCard", "moomin"],
     ["singaporeDollar", "saltedCoffee"],
     ["fan", "cube"],
-    ["chocolateCoins", "prideStickers"]
+    ["chocolateCoins", "prideStickers"],
+    ["coarseSalt", "orangeBerryTea"],
+    ["folicAcid", "dimes"]
   ]
 };
