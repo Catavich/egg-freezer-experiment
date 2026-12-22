@@ -29,6 +29,7 @@ window.experimentSettings = {
     ["shekelA", "dates"],
     ["shekelB", "phoneHolder"],
     ["plaster", "earbuds"],
-    ["wipe", "pencil"]
+    ["wipe", "pencil"],
+    ["pinkFlower", "vanillaHalva"]
   ]
 };

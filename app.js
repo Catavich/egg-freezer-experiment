@@ -88,9 +88,9 @@ function renderBoard() {
       ? "זה הפרס שלא נבחר. לחצו על התמונה להגדלה."
       : "אלה הפרסים שלא נבחרו. לחצו על תמונה להגדלה.";
   } else {
-    turn.textContent = picks.length < winners.length
-      ? "כל הפרסים במאגר נבחרו. יש מנצחים שעדיין ממתינים לפרס."
-      : "החלוקה הסתיימה. כל הפרסים נבחרו!";
+    turn.textContent = "החלוקה הסתיימה! כל הפרסים נבחרו.";
+    byId("remaining").textContent = "המאגר ריק";
+    byId("progress").textContent = picks.length + " פרסים חולקו";
     byId("pool-hint").textContent = "את כל הפרסים אפשר לראות לצד החפצים הזוכים בסדר הבחירה.";
   }
   winners.forEach((id, index) => {
@@ -99,7 +99,7 @@ function renderBoard() {
     const row = element("li", "row" + (current ? " current" : ""));
     if (current) row.setAttribute("aria-current", "step");
     row.append(element("span", "number", String(index+1)), itemButton(id, "mini"),
-      prize ? itemButton(prize, "mini picked") : element("span", "waiting", current ? "עכשיו בתור" : "טרם נבחר"));
+      prize ? itemButton(prize, "mini picked") : element("span", "waiting", !remaining.length ? "ללא פרס" : current ? "עכשיו בתור" : "טרם נבחר"));
     byId("winners").append(row);
   });
 }
